@@ -1,36 +1,45 @@
-import { test } from "@playwright/test";
+/*
+Hacer un set de pruebas de comportamientos entre front y back:
 
-test.describe("Probando Escenarios de Backend", () => {
+Site: https://github.com/ljcl79/e2e-playwright-talend-adl 
+Escenarios:
+0 productos retornados. Esperado: Mensaje de que no hay productos disponibles.
+Error 403. Mensaje de que se intentó una operación no valida.
+Error 500. Mensaje de que ocurrió un error de backend
+*/
 
-  test("No trae imagenes", async ({ page }) => {
-    await page.route('**/*.{png,jpg,jpeg,gif,svg}', route => route.abort());
+import test, { expect } from "@playwright/test";
 
-    await page.goto('https://e2e-ecommerce-app.vercel.app/');
-    await page.getByRole('textbox', { name: 'Search products...' }).fill('mens');
-  });
-
-  test("error 403", async ({ page }) => {
-    await page.route('**/products', async (route) => {
-      await route.fulfill({
-        status: 403,
-        body: JSON.stringify([])
-      });
+test.describe("Testing Backend Scenarios", () => {
+    test("any products", async ({ page }) => {
+        // Se simula la respuesta del backend para que retorne un array vacío de productos pero con un status 200.
+        await page.route('**/products', async (route, request) => { //**/products es la API (se busca en network)
+            await route.fulfill({
+              status: 200,
+              body: JSON.stringify([])
+            });
+        });
+        await page.goto('https://e2e-ecommerce-app.vercel.app/');
+        await expect(page.locator('#products-empty')).toBeVisible();
     });
 
-    await page.goto('https://ecommerce-js-test.vercel.app/');
-    await page.getByRole('textbox', { name: 'Search products...' }).fill('mens');
-  });
-
-  test("error 500", async ({ page }) => {
-    await page.route('**/products', async (route) => {
-      await route.fulfill({
-        status: 500,
-        body: JSON.stringify([])
-      });
+    test("client error", async ({ page }) => {
+        await page.route('**/products', async (route, request) => {
+          await route.fulfill({
+              status: 403
+            });
+        });
+        await page.goto('https://e2e-ecommerce-app.vercel.app/');
+        await expect(page.locator('#products-error')).toHaveText('Se intentó acceso no autorizado');
     });
 
-    await page.goto('https://ecommerce-js-test.vercel.app/');
-    await page.getByRole('textbox', { name: 'Search products...' }).fill('mens');
-  });
-
+    test.only("server error", async ({ page }) => {
+        await page.route('**/products', async (route, request) => {
+            await route.fulfill({
+              status: 500
+            });
+        });
+        await page.goto('https://e2e-ecommerce-app.vercel.app/');
+        await expect(page.locator('#products-error')).toHaveText('Error general de la aplicación');
+    })
 });
