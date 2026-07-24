@@ -1,10 +1,145 @@
-Hola esta es la caja inicial de Talend Ready
-Pero en realidad no es una caja sino un REPOSITORIO
-Entonces ahora uso el comando "git add README.md" para agregar solo el archivo readme
-Si quiero agregar todo los archivos uso el comando "git add ."
-Y como se que archivo esta modificado en un proyecto con varios archivos? en este caso usamos el
-comando "git status" y nos dara el estado de los archivos que hayan sido modificados.
-Ahora si uso el comando "git commit -m "colocar un nombre"" voy a tomar una fotografia de el estado altual de mi archivo, quiere decir que me hace un guardado de como esta el archivo en ese momento antes de otros cambios
+# 🎭 Playwright Tests Practice
 
+Este repositorio contiene mi práctica de automatización de pruebas End-to-End utilizando **Playwright** con **JavaScript**.
 
-Estoy agregando otros cambios a mi main
+El objetivo de este proyecto es fortalecer mis conocimientos en automatización de pruebas, aplicando buenas prácticas y explorando diferentes escenarios de testing sobre una aplicación web de e-commerce.
+
+---
+
+## 🚀 Tecnologías utilizadas
+
+- Playwright
+- JavaScript
+- Node.js
+- Git & GitHub
+- Visual Studio Code
+
+---
+
+## 📂 Estructura del proyecto
+
+```
+tests/
+│
+├── e2e-ecommerce.spec.js
+├── glory-login-ecomerce.spec.js
+│
+playwright.config.js
+package.json
+README.md
+```
+
+---
+
+## ✅ Escenarios automatizados
+
+Actualmente el proyecto incluye pruebas para:
+
+- Login exitoso
+- Validación de credenciales inválidas
+- Logout
+- Validaciones de formularios
+- Escenarios de productos
+- Mocking de respuestas del Backend
+- Manejo de errores HTTP
+- Validaciones con Assertions
+- Uso de Hooks (`beforeEach`)
+- Intercepción de peticiones con `page.route()`
+
+---
+
+## 📦 Instalación
+
+Clonar el repositorio
+
+```bash
+git clone https://github.com/Maky-GloryQA/playwright-tests-practice.git
+```
+
+Entrar al proyecto
+
+```bash
+cd playwright-tests-practice
+```
+
+Instalar dependencias
+
+```bash
+npm install
+```
+
+Instalar Playwright
+
+```bash
+npx playwright install
+```
+
+---
+
+## ▶️ Ejecutar pruebas
+
+Ejecutar todas las pruebas
+
+```bash
+npx playwright test
+```
+
+Ejecutar una prueba específica
+
+```bash
+npx playwright test nombre-del-archivo.spec.js
+```
+
+Modo UI
+
+```bash
+npx playwright test --ui
+```
+
+Modo Headed
+
+```bash
+npx playwright test --headed
+```
+
+---
+
+## 📊 Reporte HTML
+
+Después de ejecutar las pruebas:
+
+```bash
+npx playwright show-report
+```
+
+---
+
+## 📚 Conceptos practicados
+
+- Locators
+- Assertions
+- Hooks
+- API Mocking
+- Route Interception
+- Backend Testing
+- HTTP Status Codes
+- Buenas prácticas de Playwright
+
+---
+
+## 🎯 Objetivo
+
+Este repositorio forma parte de mi proceso de aprendizaje en QA Automation.
+
+Cada nuevo ejercicio representa un nuevo concepto aprendido y aplicado utilizando Playwright.
+
+---
+
+## 👩‍💻 Autor
+
+**McGlory Tovar**
+
+QA Analyst | QA Automation (Learning Playwright)
+
+GitHub:
+https://github.com/Maky-GloryQA
